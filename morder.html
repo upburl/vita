@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Details</title>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+     <style>
+   @import url(https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap);.invoice h3,.section h3{font-weight:600;}.invoice a,.status-btn.active{background-color:#007bff;color:#fff}*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}body{background-color:#f4f6f9;max-width:500px;padding:20px}.header{display:flex;justify-content:space-between;align-items:center;padding:10px 0;margin-bottom:20px}.back-btn{background:0 0;border:none;font-size:18px;color:#007bff}.header h2{font-size:20px;font-weight:600}.container{width:100%;margin:0;background:0 0;padding:0}.product-list{margin-bottom:20px}.product-item{display:flex;justify-content:space-between;align-items:center;padding:10px;border-bottom:1px solid #eee;background:#fff;border-radius:8px;margin-bottom:10px}.product-item:last-child{border-bottom:none;margin-bottom:0}.product-details{display:flex;align-items:center;gap:10px}.product-img{width:40px;height:40px;border-radius:5px;object-fit:cover}.product-info h4{font-size:14px;font-weight:600;margin:4px}.product-info p{font-size:12px;color:#777}.product-price{font-size:14px;font-weight:700;padding:5px;}.progress-bar{width:80%;height:5px;background:#eee;border-radius:4px;margin-top:4px;overflow:hidden}.progress-fill{height:100%;border-radius:4px;transition:width .5s,background-color .5s}.invoice,.section,.status-tracker{padding:15px;border-radius:8px;background:#fff}.section{margin:20px 0}.section h3{font-size:16px;margin-bottom:10px}.section p{font-size:14px;color:#333;margin:5px 0}.section p span,.status-step .active+span,.status-step .cancelled+span{font-weight:600}.invoice{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.invoice h3{font-size:14px}.invoice a{padding:2px 8px;border-radius:5px;font-size:12px;font-weight:500;text-decoration:none}.status-tracker{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:20px}.status-step{display:flex;flex-direction:column;align-items:center;gap:8px}.status-btn{width:40px;height:40px;border-radius:50%;border:2px solid #ccc;background:#fff;display:flex;justify-content:center;align-items:center;transition:background-color .3s,border-color .3s}.status-btn.active{border-color:#007bff}.status-btn.cancelled{background-color:#dc3545;border-color:#dc3545;color:#fff}.status-btn i{font-size:16px}.status-step span{font-size:12px;color:#333;text-align:center}@media (max-width:600px){body{padding:10px}.container{padding:0}.invoice,.product-item,.section,.status-tracker{border-radius:0;margin-bottom:10px}}.loading-screen{position:fixed;top:0;left:0;width:100%;height:100%;background:#fff;display:flex;justify-content:center;align-items:center;z-index:10000;transition:opacity .3s}.loading-screen.hidden{opacity:0;pointer-events:none}.loader{height:60px;aspect-ratio:2;border-bottom:3px solid #0000;background:linear-gradient(90deg,#524656 50%,#0000 0) -25% 100%/50% 3px repeat-x border-box;position:relative;animation:.75s linear infinite l3-0}.loader:before{content:"";position:absolute;inset:auto 42.5% 0;aspect-ratio:1;border-radius:50%;background:#cf4647;animation:.75s cubic-bezier(0,900,1,900) infinite l3-1}@keyframes l3-0{to{background-position:-125% 100%}}@keyframes l3-1{0%,2%{bottom:0}98%,to{bottom:.1%}} 
+   html{scroll-behavior:smooth}.popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.popup-content {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    width: 300px;
+    text-align: center;
+}
+.popup-content input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+.popup-content button {
+    padding: 10px 20px;
+    background: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    
+}
+.popup-content button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+} 
+  .status-btn2 {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 4px solid green;
+    background: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color .3s, border-color .3s;
+}
+
+.status-btn2.active {
+    border-color: #007bff;
+    background-color: #007bff;
+    color: #fff;
+}
+.status-btn2 i {
+    font-size: 16px;
+}  </style>
+</head>
+<body><div class="loading-screen" id="loadingScreen">
+    <div class="loader"></div>
+</div>
+    <div class="popup" id="extraCostPopup">
+    <div class="popup-content">
+        <h3>Add Extra Cost</h3>
+        <input type="number" id="extraCostInput" placeholder="Enter extra cost" min="0">
+        <button id="saveExtraCost" disabled>Save</button>
+    </div>
+</div>
+
+
+    <div class="header">
+        <button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i></button>
+        <h2>Order Details</h2>
+        <div style="width: 18px;"></div>
+    </div>
+
+    <div class="container">
+        <div class="product-list" id="productList"></div>
+
+        <div class="section">
+            <h3>Personal Details</h3>
+            <p><span>Full Name:</span> <span  style="font-weight: normal;"  id="fullName">Not Provided</span></p>
+            <p><span>Address:</span> <span style="font-weight: normal;"  id="address">Not Provided</span></p>
+            <p><span>Phone Number:</span> <span style="font-weight: normal;"  id="phone">Not Provided</span></p>
+            <p><span>Email:</span> <span style="font-weight: normal;"  id="email">Not Provided</span></p>
+            <p><span>Date of Order:</span> <span style="font-weight: normal;"  id="orderDate">Not Provided</span></p>
+            <p><span>Total Paid:</span> <span style="font-weight: normal;color:green"  id="totalPrice">Not Provided</span></p>
+            <p><span>Shipping Fee Paid:</span> <span style="font-weight: normal;color:blue"  id="shipping">Not Provided</span></p>
+            <p><span>Discount:</span> <span style="font-weight: normal;color:red"  id="discount">Not Provided</span></p>
+            <p><span>Extra Cost:</span> <span style="font-weight: normal;color:red"  id="excost">Not Provided</span></p>
+            <p><span>Payment Status:</span> <span id="pstatus">Not Provided</span></p>
+        </div>
+
+        <div class="invoice">
+            <div>
+                <h3>Order Id</h3>
+                <p id="invoiceNumber"></p>
+            </div>
+            <div>
+                <p><span id="expectedArrival">error</span></p>
+            </div>
+        </div>
+
+        <!-- Inside the status-tracker div -->
+<div class="status-tracker" id="statusTracker">
+    <div class="status-step">
+        <button class="status-btn" data-status="processing"><i class="fas fa-spinner"></i></button>
+        <span class="status-label">Order Processing</span>
+    </div>
+    <div class="status-step">
+        <button class="status-btn" data-status="confirmed"><i class="fas fa-check"></i></button>
+        <span class="status-label">Order Confirmed</span>
+    </div>
+    <div class="status-step">
+        <button class="status-btn" data-status="shipped"><i class="fas fa-truck"></i></button>
+        <span class="status-label">Order Shipped</span>
+    </div>
+    <div class="status-step">
+        <button class="status-btn" data-status="delivered"><i class="fas fa-box"></i></button>
+        <span class="status-label">Order Delivered</span>
+    </div>
+    <div class="status-step">
+        <button class="status-btn" data-status="cancelled"><i class="fas fa-times"></i></button>
+        <span class="status-label">Order Cancelled</span>
+    </div>
+    <div class="status-step">
+        <button id="excostbtn" class="status-btn2" style="background-color:orange"><i class="fas fa-plus"></i></button>
+        <span style="color:red;font-weight:600" class="status-label">Add Extra Cost</span>
+    </div>
+    <div class="status-bar" id="statusBar">
+        <div class="status-bar-fill" id="statusBarFill"></div>
+    </div>
+</div>
+
+    <script src="https://unpob.github.io/login/morder.js">
+       </script>
+</body>
+</html>

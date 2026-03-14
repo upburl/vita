@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory List</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <style>
+@import url(https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap);.create-btn,h3{font-weight:600}html{scroll-behavior:smooth}.details,.header,.item,.item-header{display:flex}*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif;scroll}body{background-color:#f4f6f9;padding:10px;max-width:500px;overflow-x:hidden}.header{justify-content:space-between;align-items:center;padding:10px 0}.back-btn{background:0 0;border:none;font-size:18px}.details h3,.price,h3{font-size:14px}.create-btn,.modal-content button{background:#007bff}.create-btn{color:#fff;padding:8px 14px;border-radius:8px;border:none}.inventory-list{margin-top:15px}.item{background:#fff;padding:15px;border-radius:12px;margin-bottom:15px;box-shadow:0 4px 12px rgba(0,0,0,.05);transform:translateY(30px);opacity:0;animation:.5s forwards slideInY;flex-direction:column;gap:10px;border:1px solid #e9ecef;transition:transform .2s,box-shadow .2s}.item:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.1)}@keyframes slideInY{to{transform:translateY(0);opacity:1}}.item-header{align-items:center;margin-bottom:8px}.product-img{width:50px;height:50px;border-radius:10px;object-fit:cover;margin-right:10px}.progress,.progress-bar{height:6px;border-radius:3px}.details{flex:1;flex-direction:column;width:100%}.details h3{color:#333;margin:0}.details p{font-size:12px;color:#777;margin-bottom:8px}.stock{margin-top:0}.stock span{font-size:12px;color:#333}.progress{width:50%;background:#e9ecef;margin-top:4px;overflow:hidden}.progress-bar{width:0%;transition:width 1s ease-in-out}.price{font-weight:700;color:#333}.item-buttons{display:flex;gap:8px;justify-content:flex-end;margin-top:-55px;padding-bottom:20px}.delete-btn,.edit-btn{padding:6px 12px;font-size:13px;cursor:pointer;transition:background .2s;color:#fff}.edit-btn{background:#007bff;border:none;border-radius:6px}.edit-btn:hover{background:#0056b3}.delete-btn{background:#f44;border:none;border-radius:6px}.delete-btn:hover{background:#c00}.confirm-modal,.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);justify-content:center;align-items:center}.confirm-modal-content,.modal-content{padding:20px;text-align:center;animation:.3s fadeIn}.modal-content{display:flex;flex-direction:column;background:#fff;border-radius:10px;width:90%;max-width:400px}@keyframes fadeIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}.code-size-container,.stock-container{display:flex;flex-direction:row;width:100%;gap:8px}.modal-content input,.modal-content textarea{width:100%;padding:10px;margin:8px 0;border:1px solid #ccc;border-radius:5px;box-sizing:border-box}.code-size-container input,.stock-container input{width:50%}.modal-content button{width:100%;padding:10px;margin-top:10px;color:#fff;border:none;border-radius:5px}.close-btn{background:red;margin-top:10px}.confirm-modal-content{background:#fff;border-radius:10px;width:90%;max-width:350px}.cancel-btn,.confirm-btn{color:#fff;padding:8px 20px;margin:0 10px}.confirm-modal-content p{margin-bottom:20px;color:#333}.confirm-btn{background:#f44;border:none;border-radius:5px}.cancel-btn{background:#777;border:none;border-radius:5px}.loader{left:30%;height:60px;aspect-ratio:2;border-bottom:3px solid #0000;background:linear-gradient(90deg,#524656 50%,#0000 0) -25% 100%/50% 3px repeat-x border-box;position:relative;animation:.75s linear infinite l3-0}.loader:before{content:"";position:absolute;inset:auto 42.5% 0;aspect-ratio:1;border-radius:50%;background:#cf4647;animation:.75s cubic-bezier(0,900,1,900) infinite l3-1}@keyframes l3-0{to{background-position:-125% 100%}}@keyframes l3-1{0%,2%{bottom:0}98%,to{bottom:.1%}}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i></button>
+        <h2>Inventory</h2>
+        <button class="create-btn" onclick="openModal()">+ Create</button>
+    </div>
+
+    <div class="inventory-list" id="inventoryList"><div class="loader"></div></div>
+
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <h3>Add Product</h3>
+            <input type="text" id="productName" placeholder="Product Name">
+            <input type="text" id="brand" placeholder="Product Brand">
+            <textarea type="text" id="productDes" placeholder="Product Details"></textarea>
+            <div class="code-size-container">
+                <input type="text" id="productCode" placeholder="Product Code">
+                <input type="text" id="productSize" style="text-transform: uppercase;" placeholder="Size (e.g., 100gm , 100ml, XL)">
+            </div>
+            <div class="stock-container">
+                <input type="number" id="stock" placeholder="Stock Quantity">
+                <input type="number" id="maxStock" placeholder="Max Stock">
+            </div>
+            <input type="number" id="price" placeholder="Price">
+            <input type="text" id="imageUrl" placeholder="Image URL">
+            <span id="loading">
+                <button onclick="addProduct()">Add</button>
+                <button class="close-btn" onclick="closeModal()">Close</button>
+            </span>
+        </div>
+    </div>
+
+    <!-- NEW: Edit modal, copied from productModal -->
+    <div class="modal" id="editProductModal">
+        <div class="modal-content">
+            <h3>Edit Product</h3>
+            <input type="text" id="editProductName" placeholder="Product Name">
+            <input type="text" id="editBrand" placeholder="Product Brand">
+            <textarea type="text" id="editProductDes" placeholder="Product Details"></textarea>
+            <div class="code-size-container">
+                <input style="background-color:lightgray" type="text" id="editProductCode" placeholder="Product Code" readonly>
+                <input type="text" id="editProductSize" style="text-transform: uppercase;" placeholder="Size (e.g., 100gm , 100ml, XL)">
+            </div>
+            <div class="stock-container">
+                <input type="number" id="editStock" placeholder="Stock Quantity">
+                <input type="number" id="editMaxStock" placeholder="Max Stock">
+            </div>
+            <input type="number" id="editPrice" placeholder="Price">
+            <input type="text" id="editImageUrl" placeholder="Image URL">
+            <span id="editLoading">
+                <button onclick="editProduct()">Edit</button>
+                <button class="close-btn" onclick="closeEditModal()">Close</button>
+            </span>
+        </div>
+    </div>
+
+    <div class="confirm-modal" id="confirmModal">
+        <div class="confirm-modal-content">
+            <p>Are you sure you want to delete "<span id="deleteProductName"></span>"?</p>
+            <span id="loading2"><button  class="confirm-btn" onclick="confirmDelete()">Yes, Delete</button>
+            <button class="cancel-btn" onclick="closeConfirmModal()">Cancel</button>
+        </span> </div>
+    </div>
+
+    <script src="https://unpob.github.io/login/products.js">
+        </script>
+</body>
+</html>
